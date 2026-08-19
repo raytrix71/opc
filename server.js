@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findActivity, generateDetail, loadDestinations } from './lib/generate.js';
@@ -8,15 +9,26 @@ import { getCached, setCached } from './lib/cache.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 
-const STATIC_FILES = ['index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg', 'sw.js'];
+// Lus en mémoire avec des chemins littéraux au chargement du module : le
+// bundler serverless de Vercel ne suit que les fichiers référencés ainsi
+// (statiquement analysables), pas les sendFile() sur un chemin construit
+// dynamiquement — sinon les fichiers manquent au runtime (404).
+const STATIC_ASSETS = {
+  '/index.html': { body: fs.readFileSync(path.join(__dirname, 'index.html')), type: 'text/html; charset=utf-8' },
+  '/style.css': { body: fs.readFileSync(path.join(__dirname, 'style.css')), type: 'text/css; charset=utf-8' },
+  '/app.js': { body: fs.readFileSync(path.join(__dirname, 'app.js')), type: 'text/javascript; charset=utf-8' },
+  '/manifest.json': { body: fs.readFileSync(path.join(__dirname, 'manifest.json')), type: 'application/manifest+json' },
+  '/icon.svg': { body: fs.readFileSync(path.join(__dirname, 'icon.svg')), type: 'image/svg+xml' },
+  '/sw.js': { body: fs.readFileSync(path.join(__dirname, 'sw.js')), type: 'text/javascript; charset=utf-8' },
+};
 
 const app = express();
 app.use(express.json());
 
-for (const file of STATIC_FILES) {
-  app.get(`/${file}`, (_req, res) => res.sendFile(path.join(__dirname, file)));
+for (const [route, asset] of Object.entries(STATIC_ASSETS)) {
+  app.get(route, (_req, res) => res.type(asset.type).send(asset.body));
 }
-app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/', (_req, res) => res.type(STATIC_ASSETS['/index.html'].type).send(STATIC_ASSETS['/index.html'].body));
 
 app.get('/api/destinations', async (_req, res) => {
   res.json(await loadDestinations());
