@@ -1,4 +1,4 @@
-const CACHE_NAME = 'serbia-travel-shell-v1';
+const CACHE_NAME = 'serbia-travel-shell-v2';
 const SHELL_ASSETS = ['/', '/style.css', '/app.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

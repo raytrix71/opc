@@ -3,8 +3,9 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findActivity, generateDetail, loadDestinations } from './lib/generate.js';
+import { generateDetail } from './lib/generate.js';
 import { getCached, setCached } from './lib/cache.js';
+import { addActivity, addDestination, findActivity, loadDestinations } from './lib/store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -23,15 +24,43 @@ const STATIC_ASSETS = {
 };
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '16kb' }));
 
 for (const [route, asset] of Object.entries(STATIC_ASSETS)) {
   app.get(route, (_req, res) => res.type(asset.type).send(asset.body));
 }
 app.get('/', (_req, res) => res.type(STATIC_ASSETS['/index.html'].type).send(STATIC_ASSETS['/index.html'].body));
 
+/** Renvoie une erreur lisible côté app plutôt qu'une 500 opaque. */
+function fail(res, err, fallbackMessage) {
+  console.error(fallbackMessage, err);
+  res.status(err.status || 500).json({
+    error: err.status ? err.message : fallbackMessage,
+  });
+}
+
 app.get('/api/destinations', async (_req, res) => {
-  res.json(await loadDestinations());
+  try {
+    res.json(await loadDestinations());
+  } catch (err) {
+    fail(res, err, 'Impossible de charger les destinations');
+  }
+});
+
+app.post('/api/destinations', async (req, res) => {
+  try {
+    res.status(201).json(await addDestination(req.body || {}));
+  } catch (err) {
+    fail(res, err, "Impossible d'ajouter ce lieu");
+  }
+});
+
+app.post('/api/destinations/:destinationId/activities', async (req, res) => {
+  try {
+    res.status(201).json(await addActivity(req.params.destinationId, req.body || {}));
+  } catch (err) {
+    fail(res, err, "Impossible d'ajouter cette activité");
+  }
 });
 
 app.post('/api/enrich', async (req, res) => {
@@ -40,25 +69,22 @@ app.post('/api/enrich', async (req, res) => {
     return res.status(400).json({ error: 'destinationId et activityId requis' });
   }
 
-  const { destination, activity } = await findActivity(destinationId, activityId);
-  if (!destination || !activity) {
-    return res.status(404).json({ error: 'Lieu ou activité inconnu' });
-  }
-
-  if (!refresh) {
-    const cached = await getCached(destinationId, activityId);
-    if (cached) {
-      return res.json({ ...cached, fromCache: true });
-    }
-  }
-
   try {
+    const { destination, activity } = await findActivity(destinationId, activityId);
+    if (!destination || !activity) {
+      return res.status(404).json({ error: 'Lieu ou activité inconnu' });
+    }
+
+    if (!refresh) {
+      const cached = await getCached(destinationId, activityId);
+      if (cached) return res.json({ ...cached, fromCache: true });
+    }
+
     const entry = await generateDetail(destination, activity);
     await setCached(destinationId, activityId, entry);
     res.json({ ...entry, fromCache: false });
   } catch (err) {
-    console.error('Erreur génération IA', err);
-    res.status(err.status || 502).json({ error: "Échec de la génération via l'IA", detail: String(err.message || err) });
+    fail(res, err, 'Échec de la rédaction de la fiche');
   }
 });
 
