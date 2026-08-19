@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { activeProvider, generateDetail } from './lib/generate.js';
-import { isPersistent } from './lib/blob.js';
+import { blobEnvName, isPersistent } from './lib/blob.js';
 import { getCached, setCached } from './lib/cache.js';
 import { addActivity, addDestination, findActivity, loadDestinations } from './lib/store.js';
 
@@ -57,6 +57,8 @@ app.get('/api/status', async (_req, res) => {
 
   res.json({
     storage: isPersistent ? 'vercel-blob' : 'local-files',
+    // Nom de la variable seulement — jamais sa valeur.
+    blobEnvName,
     contributionsEnabled: isPersistent || !process.env.VERCEL,
     writer: provider ? provider.name : 'sans-ia',
     destinations,
