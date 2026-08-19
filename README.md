@@ -12,19 +12,17 @@ Application web mobile-first ultra légère (pas de framework front, pas de buil
 
 ## Déploiement sur Vercel
 
-Le repo est prêt pour un déploiement "zero-config" :
-- `index.html`, `style.css`, `app.js`, `manifest.json`, `icon.svg`, `sw.js` à la racine → servis tels quels par Vercel.
-- `api/destinations.js` et `api/enrich.js` → fonctions serverless Node.js.
-- `vercel.json` fixe la durée max de la fonction `enrich` à 60s (la recherche web + rédaction peut prendre du temps).
+Le repo est prêt pour un déploiement "zero-config" via le preset Express de Vercel :
+- Vercel détecte `server.js` (Express) et le déploie comme fonction serverless unique, qui sert à la fois les fichiers statiques (`index.html`, `style.css`, `app.js`, `manifest.json`, `icon.svg`, `sw.js`) et les routes `/api/destinations` et `/api/enrich`.
+- `vercel.json` fixe la durée max de cette fonction à 60s (la recherche web + rédaction IA peut prendre du temps).
 
 Étapes :
-1. Sur [vercel.com](https://vercel.com), **Add New → Project**, importer le repo GitHub `raytrix71/opc`.
-2. Choisir la branche à déployer (`claude/serbia-travel-mobile-app-14z4n4`, ou `main` une fois mergée).
-3. Dans **Settings → Environment Variables**, ajouter :
-   - `ANTHROPIC_API_KEY` = ta clé API Anthropic (obligatoire)
+1. Sur [vercel.com](https://vercel.com), **Add New → Project**, importer le repo GitHub `raytrix71/opc` (branche de production : `main`).
+2. Dans **Settings → Environment Variables**, ajouter :
+   - `ANTHROPIC_API_KEY` = ta clé API Anthropic (obligatoire, sinon `/api/enrich` renvoie une erreur claire)
    - `ANTHROPIC_MODEL` = `claude-sonnet-5` (optionnel, valeur par défaut)
-4. **Storage → Create Database → Blob**, puis connecter ce store au projet. Vercel injecte automatiquement la variable `BLOB_READ_WRITE_TOKEN` — c'est ce qui active le cache partagé persistant (sans ça, l'app fonctionne mais régénère les fiches à chaque appel, faute de stockage disponible entre les instances serverless).
-5. Déployer. Chaque `git push` sur la branche redéploie automatiquement.
+3. **Storage → Create Database → Blob**, puis connecter ce store au projet. Vercel injecte automatiquement la variable `BLOB_READ_WRITE_TOKEN` — c'est ce qui active le cache partagé persistant (sans ça, l'app fonctionne mais régénère les fiches à chaque appel, faute de stockage disponible entre les instances serverless).
+4. Redéployer une fois ces deux variables en place. Chaque `git push` sur `main` redéploie automatiquement ensuite.
 
 Si le plan Vercel utilisé ne permet pas 60s de timeout, réduire `maxDuration` dans `vercel.json` (ex. `10`), au risque que les générations les plus lentes échouent.
 
