@@ -1,0 +1,12 @@
+{
+  "name": "Serbie Travel",
+  "short_name": "Serbie",
+  "description": "Lieux et activités en Serbie, détaillés par l'IA à la demande.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

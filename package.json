@@ -1,0 +1,19 @@
+{
+  "name": "serbia-travel",
+  "version": "1.0.0",
+  "description": "App mobile-first ultra légère pour découvrir des lieux et activités en Serbie, avec fiches détaillées générées par IA + recherche web à la demande.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}

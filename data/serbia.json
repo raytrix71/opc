@@ -1,0 +1,110 @@
+[
+  {
+    "id": "belgrade",
+    "name": "Belgrade",
+    "region": "Serbie centrale",
+    "blurb": "La capitale, entre Sava et Danube : forteresse, vie nocturne et musées.",
+    "activities": [
+      { "id": "kalemegdan", "title": "Forteresse de Kalemegdan", "teaser": "Citadelle historique surplombant le confluent Sava/Danube." },
+      { "id": "skadarlija", "title": "Quartier de Skadarlija", "teaser": "Ruelle bohème, restaurants traditionnels et musique live." },
+      { "id": "st-sava", "title": "Temple Saint-Sava", "teaser": "Une des plus grandes églises orthodoxes au monde." },
+      { "id": "splavovi", "title": "Splavovi sur la Sava", "teaser": "Péniches-clubs flottantes, vie nocturne emblématique de Belgrade." },
+      { "id": "zemun", "title": "Quartier de Zemun", "teaser": "Ancien village danubien, promenade et poisson frais." }
+    ]
+  },
+  {
+    "id": "novi-sad",
+    "name": "Novi Sad",
+    "region": "Voïvodine",
+    "blurb": "Ville universitaire au bord du Danube, forteresse de Petrovaradin et festival EXIT.",
+    "activities": [
+      { "id": "petrovaradin", "title": "Forteresse de Petrovaradin", "teaser": "Surnommée le \"Gibraltar du Danube\", vue panoramique sur la ville." },
+      { "id": "stari-grad-ns", "title": "Vieille ville de Novi Sad", "teaser": "Place de la Liberté, architecture austro-hongroise." },
+      { "id": "fruska-gora", "title": "Parc national de Fruška Gora", "teaser": "Collines boisées et monastères orthodoxes disséminés." },
+      { "id": "danube-park", "title": "Danube Park", "teaser": "Grand parc au bord du fleuve, idéal pour une pause nature." }
+    ]
+  },
+  {
+    "id": "nis",
+    "name": "Niš",
+    "region": "Serbie du Sud",
+    "blurb": "Troisième ville du pays, riche d'une histoire romaine et ottomane.",
+    "activities": [
+      { "id": "cele-kula", "title": "Ćele Kula (Tour des crânes)", "teaser": "Monument bouleversant de l'insurrection serbe contre les Ottomans." },
+      { "id": "nis-fortress", "title": "Forteresse de Niš", "teaser": "Forteresse ottomane bien conservée, aujourd'hui lieu de vie et de festivals." },
+      { "id": "mediana", "title": "Site archéologique de Mediana", "teaser": "Villa romaine liée à l'empereur Constantin, né près de Niš." }
+    ]
+  },
+  {
+    "id": "zlatibor",
+    "name": "Zlatibor",
+    "region": "Serbie occidentale",
+    "blurb": "Montagne emblématique, air pur, randonnée et villages traditionnels.",
+    "activities": [
+      { "id": "sirogojno", "title": "Village-musée de Sirogojno", "teaser": "Maisons en bois traditionnelles et artisanat local." },
+      { "id": "sargan-eight", "title": "Train Šargan Eight", "teaser": "Chemin de fer touristique en lacets à travers les montagnes." },
+      { "id": "kustendorf", "title": "Village Küstendorf (Drvengrad)", "teaser": "Village en bois construit par Emir Kusturica." },
+      { "id": "zlatibor-lake", "title": "Lac de Zlatibor", "teaser": "Balade et détente au cœur de la station de montagne." }
+    ]
+  },
+  {
+    "id": "kopaonik",
+    "name": "Kopaonik",
+    "region": "Serbie centrale",
+    "blurb": "Plus grande station de ski des Balkans, aussi prisée l'été pour la randonnée.",
+    "activities": [
+      { "id": "kopaonik-ski", "title": "Domaine skiable de Kopaonik", "teaser": "Pistes variées et vue sur le parc national environnant." },
+      { "id": "kopaonik-park", "title": "Parc national de Kopaonik", "teaser": "Faune et flore protégées, sentiers de randonnée en été." }
+    ]
+  },
+  {
+    "id": "djavolja-varos",
+    "name": "Đavolja Varoš (Devil's Town)",
+    "region": "Serbie du Sud",
+    "blurb": "Site naturel classé, cheminées de fées énigmatiques.",
+    "activities": [
+      { "id": "devils-town-walk", "title": "Randonnée dans Đavolja Varoš", "teaser": "202 formations rocheuses insolites, entre légende et géologie." },
+      { "id": "devils-town-water", "title": "Source d'eau minérale voisine", "teaser": "Eau acide et très minéralisée, curiosité géologique locale." }
+    ]
+  },
+  {
+    "id": "tara",
+    "name": "Parc national de Tara",
+    "region": "Serbie occidentale",
+    "blurb": "Forêts denses, canyon de la Drina et panoramas vertigineux.",
+    "activities": [
+      { "id": "banjska-stena", "title": "Point de vue Banjska Stena", "teaser": "Panorama spectaculaire sur le canyon de la rivière Drina." },
+      { "id": "drina-house", "title": "Maison sur la Drina", "teaser": "Célèbre cabane construite sur un rocher au milieu de la rivière." },
+      { "id": "perucac", "title": "Lac de Perućac", "teaser": "Baignade et balades en bateau au pied du parc national." }
+    ]
+  },
+  {
+    "id": "subotica",
+    "name": "Subotica",
+    "region": "Voïvodine",
+    "blurb": "Architecture Art nouveau flamboyante, proche de la frontière hongroise.",
+    "activities": [
+      { "id": "subotica-hotel-de-ville", "title": "Hôtel de ville de Subotica", "teaser": "Chef-d'œuvre Art nouveau hongrois, l'un des plus beaux des Balkans." },
+      { "id": "palic", "title": "Lac de Palić", "teaser": "Station balnéaire historique, zoo et promenade au bord du lac." }
+    ]
+  },
+  {
+    "id": "sremski-karlovci",
+    "name": "Sremski Karlovci",
+    "region": "Voïvodine",
+    "blurb": "Petite ville baroque réputée pour ses vignobles et sa Bermuda triangle des étudiants en théologie.",
+    "activities": [
+      { "id": "karlovci-wine", "title": "Caves à vin de Sremski Karlovci", "teaser": "Dégustation du célèbre vin doux Bermet." },
+      { "id": "karlovci-old-town", "title": "Centre historique baroque", "teaser": "Place principale, séminaire orthodoxe et fontaine des Quatre Lions." }
+    ]
+  },
+  {
+    "id": "gamzigrad",
+    "name": "Gamzigrad – Felix Romuliana",
+    "region": "Serbie orientale",
+    "blurb": "Palais impérial romain classé au patrimoine mondial de l'UNESCO.",
+    "activities": [
+      { "id": "felix-romuliana", "title": "Site archéologique Felix Romuliana", "teaser": "Palais fortifié construit par l'empereur romain Galère." }
+    ]
+  }
+]
