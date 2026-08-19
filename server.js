@@ -3,7 +3,8 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generateDetail } from './lib/generate.js';
+import { activeProvider, generateDetail } from './lib/generate.js';
+import { isPersistent } from './lib/blob.js';
 import { getCached, setCached } from './lib/cache.js';
 import { addActivity, addDestination, findActivity, loadDestinations } from './lib/store.js';
 
@@ -38,6 +39,30 @@ function fail(res, err, fallbackMessage) {
     error: err.status ? err.message : fallbackMessage,
   });
 }
+
+/**
+ * État de la configuration, pour vérifier d'un coup d'œil qu'un déploiement
+ * est complet. Ne renvoie que des noms et des booléens, jamais de secret.
+ */
+app.get('/api/status', async (_req, res) => {
+  const provider = activeProvider();
+  let destinations = null;
+  let storageError = null;
+
+  try {
+    destinations = (await loadDestinations()).length;
+  } catch (err) {
+    storageError = err.message;
+  }
+
+  res.json({
+    storage: isPersistent ? 'vercel-blob' : 'local-files',
+    contributionsEnabled: isPersistent || !process.env.VERCEL,
+    writer: provider ? provider.name : 'sans-ia',
+    destinations,
+    storageError,
+  });
+});
 
 app.get('/api/destinations', async (_req, res) => {
   try {
