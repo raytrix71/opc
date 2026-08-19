@@ -76,36 +76,7 @@ function renderActivity(destination, activity) {
   return wrapper;
 }
 
-function cacheKey(destination, activity) {
-  return `serbia-travel:${destination.id}/${activity.id}`;
-}
-
-function readCache(destination, activity) {
-  try {
-    const raw = localStorage.getItem(cacheKey(destination, activity));
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeCache(destination, activity, data) {
-  try {
-    localStorage.setItem(cacheKey(destination, activity), JSON.stringify(data));
-  } catch {
-    /* stockage plein ou indisponible : tant pis, pas bloquant */
-  }
-}
-
 async function loadDetail(destination, activity, detail, forceRefresh = false) {
-  if (!forceRefresh) {
-    const cached = readCache(destination, activity);
-    if (cached) {
-      renderDetail(detail, destination, activity, cached, true);
-      return;
-    }
-  }
-
   detail.innerHTML = `<p><span class="spinner"></span> Recherche &amp; rédaction en cours…</p>`;
   try {
     const res = await fetch('/api/enrich', {
@@ -114,18 +85,18 @@ async function loadDetail(destination, activity, detail, forceRefresh = false) {
       body: JSON.stringify({
         destinationId: destination.id,
         activityId: activity.id,
+        refresh: forceRefresh,
       }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Erreur inconnue');
-    writeCache(destination, activity, data);
-    renderDetail(detail, destination, activity, data, false);
+    renderDetail(detail, destination, activity, data);
   } catch (err) {
     detail.innerHTML = `<p class="error">Échec de la génération : ${escapeHtml(err.message)}</p>`;
   }
 }
 
-function renderDetail(detail, destination, activity, data, fromCache) {
+function renderDetail(detail, destination, activity, data) {
   const sourcesHtml = (data.sources || [])
     .slice(0, 5)
     .map((s) => `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a>`)
@@ -137,7 +108,7 @@ function renderDetail(detail, destination, activity, data, fromCache) {
     <p class="detail-text">${escapeHtml(data.text)}</p>
     ${sourcesHtml ? `<div class="sources">${sourcesHtml}</div>` : ''}
     <div class="detail-meta">
-      ${fromCache ? 'Depuis le cache local' : 'Généré'} ${date ? 'le ' + date : ''} · <button class="btn refresh-btn" type="button">Régénérer</button>
+      ${data.fromCache ? 'Déjà généré' : 'Généré'} ${date ? 'le ' + date : ''} · <button class="btn refresh-btn" type="button">Régénérer</button>
     </div>
   `;
 
