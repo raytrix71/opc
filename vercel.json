@@ -1,10 +1,7 @@
 {
   "functions": {
-    "api/enrich.js": {
+    "server.js": {
       "maxDuration": 60
-    },
-    "api/destinations.js": {
-      "maxDuration": 10
     }
   }
 }
